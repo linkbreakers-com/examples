@@ -1,0 +1,6 @@
+{"id":"d-placeholder","type":"visit.entered","version":"2026-11-04","createdAt":"2026-11-22T12:14:05Z","attempt":1,
+ "webhook":{"id":"8f0e3c1a-5b7d-4e2f-9a61-0c4b2d7e9f13","name":"Scans to Slack: Spring menu"},
+ "data":{"event":{"action":"SCAN","scannedAt":"2026-11-22T12:14:05.412Z",
+   "link":{"name":"Spring menu","shortlink":"Xk3_9mPqa","entrypoint":"https://linkbreak.ing/Xk3_9mPqa"},
+   "device":{"deviceType":"MOBILE","platformName":"iOS","browserName":"Safari","inAppBrowser":"NONE","city":"Lyon","country":"FR"}},
+  "step":{},"lbid":"x"}}

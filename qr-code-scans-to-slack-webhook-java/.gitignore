@@ -1,0 +1,4 @@
+target/
+.env
+linkbreakers-ids.properties
+qr-code.svg

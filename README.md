@@ -11,6 +11,7 @@ Small, working examples for the [Linkbreakers](https://linkbreakers.com/develope
 | Bulk-create dynamic QR codes and short links from a CSV, then export scan counts to a CSV | TypeScript | [`bulk-dynamic-qr-codes-from-csv-typescript`](bulk-dynamic-qr-codes-from-csv-typescript) |
 | Bulk-create dynamic QR codes and short links from a CSV, then export scan counts to a CSV | Go | [`bulk-dynamic-qr-codes-from-csv-go`](bulk-dynamic-qr-codes-from-csv-go) |
 | QR code scans by product line and by country: tag each code with its product line, then read scans filtered by tag and country | Python | [`qr-code-scans-by-product-and-country-python`](qr-code-scans-by-product-and-country-python) |
+| QR code scans to Slack in real time: a webhook receiver that verifies Linkbreakers' signature and posts each scan to a Slack channel | Java | [`qr-code-scans-to-slack-webhook-java`](qr-code-scans-to-slack-webhook-java) |
 | Retargeting pixels on every QR code and short link: set a Meta Pixel, Google tag, TikTok Pixel, LinkedIn Insight Tag or GTM container once, check which fire on a code | Python | [`retargeting-pixels-on-every-qr-code-python`](retargeting-pixels-on-every-qr-code-python) |
 
 ## Run one
