@@ -12,6 +12,8 @@ New scan of *Spring-menu* (linkbreak.ing/_gv4gDoSp): New York, US · iOS mobile 
 
 Someone scans the code on your poster, menu or stand, and the people who should follow up see it in their channel a few seconds later, with where and on what device, instead of finding out from a dashboard the next day.
 
+Video: [QR Code API: create QR codes in Python, get scans by webhook](https://www.youtube.com/watch?v=hNfzwlnIhr4) (the same create, webhook and signature flow, shown in Python). Written guide: [how webhooks work in Linkbreakers](https://linkbreakers.com/help/article/how-do-webhooks-work-in-linkbreakers?utm_source=github&utm_content=qr-code-scans-to-slack-webhook-java).
+
 ## Quickstart
 
 You need Java 17+, Maven, and:
