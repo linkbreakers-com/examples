@@ -3,7 +3,7 @@
 A small Java server that receives the [Linkbreakers](https://linkbreakers.com/developers?utm_source=github&utm_content=qr-code-scans-to-slack-webhook-java) scan webhook, checks its signature, and posts one Slack message per scan. A setup command creates the dynamic QR code and registers the webhook for it with the official Java SDK. No framework: the JDK's own HTTP server and client, plus the SDK.
 
 ```text
-New scan of *Spring-menu* (linkbreak.ing/_gv4gDoSp): New York, US · iOS mobile · Safari · 12:17:33 UTC
+New scan of *Spring-menu* (linkbreak.ing/GRb0b1oSp): Amsterdam, NL · iOS mobile · Safari · 21:23:56 UTC
 ```
 
 - **setup** creates a dynamic QR code (saved as `qr-code.svg`) and a webhook that fires when it is scanned
@@ -37,30 +37,34 @@ Scan `qr-code.svg` with your phone: the message arrives in Slack. When you are d
 
 ## Sample output
 
-A real run against the Linkbreakers API on 2026-11-22, with a cloudflared quick tunnel as `PUBLIC_URL` and a local stand-in receiving the Slack calls:
+A real run against the Linkbreakers API on 2026-12-01 (SDK 1.205.2), with a cloudflared quick tunnel as `PUBLIC_URL` and a local stand-in receiving the Slack calls:
 
 ```text
 $ mvn -q compile exec:java -Dexec.args="setup https://www.example.com/spring-menu Spring-menu"
 QR code   qr-code.svg
-Scan URL  https://linkbreak.ing/_gv4gDoSp?lbsrc=qrcode
+Scan URL  https://linkbreak.ing/GRb0b1oSp?lbsrc=qrcode
 Opens     https://www.example.com/spring-menu
-Webhook   ea07ea8b-679b-4cc1-8331-e69f4af083e8 -> https://receptor-closest-epinions-towers.trycloudflare.com/linkbreakers (WEBHOOK_STATUS_ACTIVE)
-Link      03d22cbf-7819-4050-b049-e635cc5e9887
+Webhook   99b63fa1-f5f7-4929-9d1a-e40f2fe9b540 -> https://longest-green-honor-coupled.trycloudflare.com/linkbreakers (WEBHOOK_STATUS_ACTIVE)
+Link      ce8f5b58-0763-48aa-ba05-39992ddd0aa3
 
 Ids saved in linkbreakers-ids.properties. Now run: mvn -q compile exec:java -Dexec.args=serve
 
 $ mvn -q compile exec:java -Dexec.args=serve
-Listening on http://localhost:8080/linkbreakers, verifying deliveries signed for https://receptor-closest-epinions-towers.trycloudflare.com/linkbreakers from webhook ea07ea8b-679b-4cc1-8331-e69f4af083e8
-Posted to Slack: New scan of *Spring-menu* (linkbreak.ing/_gv4gDoSp): New York, US · iOS mobile · Safari · 12:17:33 UTC
+Listening on http://localhost:8080/linkbreakers, verifying deliveries signed for https://longest-green-honor-coupled.trycloudflare.com/linkbreakers from webhook 99b63fa1-f5f7-4929-9d1a-e40f2fe9b540
+Posted to Slack: New scan of *Spring-menu* (linkbreak.ing/GRb0b1oSp): Amsterdam, NL · iOS mobile · Safari · 21:23:56 UTC
+^C
+$ mvn -q compile exec:java -Dexec.args=cleanup
+Deleted webhook 99b63fa1-f5f7-4929-9d1a-e40f2fe9b540
+Deleted link    ce8f5b58-0763-48aa-ba05-39992ddd0aa3
 ```
 
 What the Slack webhook URL received:
 
 ```json
-{"text":"New scan of *Spring-menu* (linkbreak.ing/_gv4gDoSp): New York, US · iOS mobile · Safari · 12:17:33 UTC"}
+{"text":"New scan of *Spring-menu* (linkbreak.ing/GRb0b1oSp): Amsterdam, NL · iOS mobile · Safari · 21:23:56 UTC"}
 ```
 
-The test scans were requests to the scan URL with a phone browser's user agent. Each message arrived about 9 seconds after its scan. A plain `POST` to the endpoint without a signature was answered `401` and never reached Slack.
+The test scan was a request to the scan URL with a phone browser's user agent. The message reached the Slack stand-in within 8 seconds of the scan. A plain `POST` to the endpoint without a signature was answered `401` and never reached Slack.
 
 ## How it works
 
@@ -104,7 +108,7 @@ The answer tells Linkbreakers what to do next: `2xx` is delivered, anything else
 
 - Setup creates one link per run, which uses your plan's platform credits.
 - Your plan sets how many webhooks a workspace can have ([how webhooks work](https://linkbreakers.com/help/article/how-do-webhooks-work-in-linkbreakers?utm_source=github&utm_content=qr-code-scans-to-slack-webhook-java)).
-- The SDK is [`com.linkbreakers:linkbreakers-sdk`](https://central.sonatype.com/artifact/com.linkbreakers/linkbreakers-sdk), pinned to `1.204.0` in `pom.xml` so a later rename in the API cannot break a fresh build silently. When a call fails, `ApiException.getResponseBody()` holds the API's explanation; `App` prints it.
+- The SDK is [`com.linkbreakers:linkbreakers-sdk`](https://central.sonatype.com/artifact/com.linkbreakers/linkbreakers-sdk), pinned to `1.205.2` in `pom.xml` so a later rename in the API cannot break a fresh build silently. When a call fails, `ApiException.getResponseBody()` holds the API's explanation; `App` prints it.
 - Going further: [Java SDK quickstart](https://linkbreakers.com/help/article/java-sdk-quickstart?utm_source=github&utm_content=qr-code-scans-to-slack-webhook-java), [all developer docs](https://linkbreakers.com/developers?utm_source=github&utm_content=qr-code-scans-to-slack-webhook-java).
 
 ## License
