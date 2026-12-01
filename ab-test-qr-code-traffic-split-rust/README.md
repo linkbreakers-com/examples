@@ -154,7 +154,7 @@ The QR image is drawn in the background, so `create` asks `links_service_get(id,
 ## Good to know
 
 - `create` makes one link per run, which uses your plan's platform credits. Traffic split is on every plan.
-- The SDK is [`linkbreakers` on crates.io](https://crates.io/crates/linkbreakers), pinned to `=1.205.2` in `Cargo.toml` so a later rename in the API cannot break a fresh build silently. When a call fails, the error printed includes the API's own explanation (`ResponseContent.content`), not only the status code.
+- The SDK is [`linkbreakers` on crates.io](https://crates.io/crates/linkbreakers), pinned to `=1.205.2` in `Cargo.toml` so a later rename in the API cannot break a fresh build silently. When a call fails, the error printed includes the API's own explanation (`ResponseContent.content`), not only the status code (the SDK's own error message shows only the status). One known catch of the pinned crate: a response holding an enum value added to the API after 1.205.2, such as a new kind of workflow step on the link, fails to parse. If `create` or `results` fails with `unknown variant`, move the pin to the latest version.
 - To test only some visitors (one country, one language), put a condition step in front of the split; a split has no rules of its own.
 - Going further: [Rust SDK quickstart](https://linkbreakers.com/help/article/rust-sdk-quickstart?utm_source=github&utm_content=ab-test-qr-code-traffic-split-rust), [all developer docs](https://linkbreakers.com/developers?utm_source=github&utm_content=ab-test-qr-code-traffic-split-rust).
 
