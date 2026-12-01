@@ -1,0 +1,19 @@
+[package]
+name = "ab-test-qr-code-traffic-split"
+version = "0.1.0"
+edition = "2021"
+publish = false
+license = "MIT"
+
+[dependencies]
+# Pinned, so a later rename in the API cannot break a fresh build silently.
+linkbreakers = "=1.205.2"
+anyhow = "1"
+dotenvy = "0.15"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "time"] }
+
+[dev-dependencies]
+wiremock = "0.6"
+tempfile = "3"

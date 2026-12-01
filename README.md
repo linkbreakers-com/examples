@@ -6,6 +6,7 @@ Small, working examples for the [Linkbreakers](https://linkbreakers.com/develope
 
 | Task | Language | Directory |
 |---|---|---|
+| A/B test a QR code: a traffic split sends half the scans to page A and half to page B, keeps a returning visitor on the same page, then reads visitors per page and ends the test | Rust | [`ab-test-qr-code-traffic-split-rust`](ab-test-qr-code-traffic-split-rust) |
 | One QR code for an app download: App Store on iPhone, Google Play on Android, a web page on everything else | Python | [`app-download-qr-code-iphone-android-python`](app-download-qr-code-iphone-android-python) |
 | Bulk-create dynamic QR codes and short links from a CSV, then export scan counts to a CSV | Python | [`bulk-dynamic-qr-codes-from-csv-python`](bulk-dynamic-qr-codes-from-csv-python) |
 | Bulk-create dynamic QR codes and short links from a CSV, then export scan counts to a CSV | TypeScript | [`bulk-dynamic-qr-codes-from-csv-typescript`](bulk-dynamic-qr-codes-from-csv-typescript) |
