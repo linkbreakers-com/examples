@@ -89,7 +89,7 @@ Scanning a code opens `https://linkbreak.ing/<shortlink>?lbsrc=qrcode`, which re
 
 - Every created link uses your plan's platform credits. When a batch needs more than you have left, the API answers `INSUFFICIENT_PLATFORM_CREDITS` and creates nothing.
 - The SVGs have a transparent background. Put them on a light background when you print them.
-- To send a code somewhere else later, change the link's destination in the dashboard or with `linksServiceUpdate`; the printed code stays the same.
+- To send a code somewhere else later, change the destination in the dashboard, or through the API on the link's redirect workflow step (`workflowStepsServiceList`, then `workflowStepsServiceUpdate` with `payload.clientRedirect.destination`); `linksServiceUpdate` does not change it. The printed code stays the same. A runnable version in Go: [change a QR code's destination after printing](../change-qr-code-destination-after-printing-go).
 - The SDK is the [`linkbreakers`](https://www.npmjs.com/package/linkbreakers) package on npm, generated from the API's OpenAPI document, so every endpoint has a typed method.
 - Going further: [TypeScript SDK quickstart](https://linkbreakers.com/help/article/typescript-sdk-quickstart?utm_source=github&utm_content=bulk-dynamic-qr-codes-from-csv-typescript), [bulk QR codes without code](https://linkbreakers.com/help/article/how-to-bulk-create-qr-codes-in-linkbreakers?utm_source=github&utm_content=bulk-dynamic-qr-codes-from-csv-typescript), [all developer docs](https://linkbreakers.com/developers?utm_source=github&utm_content=bulk-dynamic-qr-codes-from-csv-typescript).
 

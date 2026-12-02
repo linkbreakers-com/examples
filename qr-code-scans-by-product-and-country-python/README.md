@@ -143,7 +143,7 @@ What it answered for the `granola` tag in this run:
 ## Good to know
 
 - **Codes you already printed:** add the tag with `LinksApi.links_service_update(link_id, LinksServiceUpdateBody(tags=["granola"]))`. It sets the whole list, so include the tags the link already has. Scans recorded before the tag was added count too: the filter selects links, not visits.
-- **Change where a code goes** in the dashboard or with `links_service_update`; the printed code stays the same.
+- **Change where a code goes** in the dashboard, or through the API on the link's redirect workflow step (`WorkflowStepsApi.workflow_steps_service_update`); `links_service_update` does not change it. The printed code stays the same. A runnable version in Go: [change a QR code's destination after printing](../change-qr-code-destination-after-printing-go).
 - The SVGs have a transparent background. Put them on a light background when you print them.
 - Going further: [how to use QR codes on product packaging](https://linkbreakers.com/help/article/how-to-use-qr-codes-on-product-packaging?utm_source=github&utm_content=qr-code-scans-by-product-and-country-python), [how to use tags to segment QR campaigns](https://linkbreakers.com/help/article/how-to-use-tags-to-segment-and-analyze-qr-campaigns?utm_source=github&utm_content=qr-code-scans-by-product-and-country-python), [Python SDK quickstart](https://linkbreakers.com/help/article/python-sdk-quickstart?utm_source=github&utm_content=qr-code-scans-by-product-and-country-python), [all developer docs](https://linkbreakers.com/developers?utm_source=github&utm_content=qr-code-scans-by-product-and-country-python).
 

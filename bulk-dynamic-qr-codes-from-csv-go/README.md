@@ -86,7 +86,7 @@ Scanning a code opens `https://linkbreak.ing/<shortlink>?lbsrc=qrcode`, which re
 
 - Every created link uses your plan's platform credits. When a batch needs more than you have left, the API answers `INSUFFICIENT_PLATFORM_CREDITS` and creates nothing.
 - The SVGs have a transparent background. Put them on a light background when you print them.
-- To send a code somewhere else later, change the link's destination in the dashboard or with `LinksServiceUpdate`; the printed code stays the same.
+- To send a code somewhere else later, change the destination in the dashboard, or through the API on the link's redirect workflow step (`WorkflowStepsServiceList`, then `WorkflowStepsServiceUpdate`); `LinksServiceUpdate` does not change it. The printed code stays the same. Runnable version: [`change-qr-code-destination-after-printing-go`](../change-qr-code-destination-after-printing-go).
 - The SDK is the [`linkbreakers-go`](https://pkg.go.dev/github.com/linkbreakers-com/linkbreakers-go) module, generated from the API's OpenAPI document, so every endpoint has a typed method.
 - Going further: [Go SDK quickstart](https://linkbreakers.com/help/article/golang-sdk-quickstart?utm_source=github&utm_content=bulk-dynamic-qr-codes-from-csv-go), [bulk QR codes without code](https://linkbreakers.com/help/article/how-to-bulk-create-qr-codes-in-linkbreakers?utm_source=github&utm_content=bulk-dynamic-qr-codes-from-csv-go), [all developer docs](https://linkbreakers.com/developers?utm_source=github&utm_content=bulk-dynamic-qr-codes-from-csv-go).
 

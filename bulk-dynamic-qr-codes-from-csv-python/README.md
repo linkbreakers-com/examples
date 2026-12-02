@@ -79,7 +79,7 @@ Scanning a code opens `https://linkbreak.ing/<shortlink>?lbsrc=qrcode`, which re
 
 - Every created link uses your plan's platform credits. When a batch needs more than you have left, the API answers `INSUFFICIENT_PLATFORM_CREDITS` and creates nothing.
 - The SVGs have a transparent background. Put them on a light background when you print them.
-- To send a code somewhere else later, change the link's destination in the dashboard or with `LinksApi.links_service_update`; the printed code stays the same.
+- To send a code somewhere else later, change the destination in the dashboard, or through the API on the link's redirect workflow step (`WorkflowStepsApi.workflow_steps_service_list`, then `workflow_steps_service_update` with `payload.clientRedirect.destination`); `links_service_update` does not change it. The printed code stays the same. A runnable version in Go: [change a QR code's destination after printing](../change-qr-code-destination-after-printing-go).
 - Going further: [Python SDK quickstart](https://linkbreakers.com/help/article/python-sdk-quickstart?utm_source=github&utm_content=bulk-dynamic-qr-codes-from-csv-python), [bulk QR codes without code](https://linkbreakers.com/help/article/how-to-bulk-create-qr-codes-in-linkbreakers?utm_source=github&utm_content=bulk-dynamic-qr-codes-from-csv-python), [all developer docs](https://linkbreakers.com/developers?utm_source=github&utm_content=bulk-dynamic-qr-codes-from-csv-python).
 
 ## License
