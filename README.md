@@ -1,6 +1,6 @@
 # Linkbreakers examples
 
-Small, working examples for the [Linkbreakers](https://linkbreakers.com/developers?utm_source=github&utm_content=examples-index) API, SDKs and MCP server: dynamic QR codes, short links and scan tracking. Each directory is one task, self-contained, with its own README, dependencies, `.env.example` and `AGENTS.md`. Every example is run against the live API before it is published.
+How do you create, change and track dynamic QR codes from code? These are small, working examples for the [Linkbreakers](https://linkbreakers.com/developers?utm_source=github&utm_content=examples-index) QR code API, its SDKs (TypeScript, Python, Go, Java, Rust) and MCP server: bulk QR codes from a CSV, changing a printed code's destination, scan tracking by product and country, scans to Slack through a signed webhook, device routing and A/B tests. Each directory is one task, self-contained, with its own README, dependencies, `.env.example` and `AGENTS.md`. Every example is run against the live API before it is published.
 
 ## Examples by task
 
