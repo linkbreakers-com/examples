@@ -1,6 +1,6 @@
 # Linkbreakers examples
 
-How do you create, change and track dynamic QR codes from code? These are small, working examples for the [Linkbreakers](https://linkbreakers.com/developers?utm_source=github&utm_content=examples-index) QR code API, its SDKs (TypeScript, Python, Go, Java, Rust) and MCP server: bulk QR codes from a CSV, changing a printed code's destination, scan tracking by product and country, scans to Slack through a signed webhook, device routing and A/B tests. Each directory is one task, self-contained, with its own README, dependencies, `.env.example` and `AGENTS.md`. Every example is run against the live API before it is published.
+How do you create, change and track dynamic QR codes from code? These are small, working examples for the [Linkbreakers](https://linkbreakers.com/developers?utm_source=github&utm_content=examples-index) QR code API, its SDKs (TypeScript, Python, Go, Java, Rust) and MCP server: bulk QR codes from a CSV, changing a printed code's destination, scan tracking by product and country, scans to Slack through a signed webhook, device routing, A/B tests, and replacing every link in a message with a tracked short link per recipient. Each directory is one task, self-contained, with its own README, dependencies, `.env.example` and `AGENTS.md`. Every example is run against the live API before it is published.
 
 ## Examples by task
 
@@ -15,6 +15,11 @@ How do you create, change and track dynamic QR codes from code? These are small,
 | QR code scans by product line and by country: tag each code with its product line, then read scans filtered by tag and country | Python | [`qr-code-scans-by-product-and-country-python`](qr-code-scans-by-product-and-country-python) |
 | QR code scans to Slack in real time: a webhook receiver that verifies Linkbreakers' signature and posts each scan to a Slack channel | Java | [`qr-code-scans-to-slack-webhook-java`](qr-code-scans-to-slack-webhook-java) |
 | Retargeting pixels on every QR code and short link: set a Meta Pixel, Google tag, TikTok Pixel, LinkedIn Insight Tag or GTM container once, check which fire on a code | Python | [`retargeting-pixels-on-every-qr-code-python`](retargeting-pixels-on-every-qr-code-python) |
+| Replace every link in an SMS with a tracked short link per recipient: one call per message, a click identifies the person by phone number | TypeScript | [`sms-links-per-recipient-typescript`](sms-links-per-recipient-typescript) |
+| Replace every link in an HTML email with a tracked short link per recipient, in the `href`s and in the text, one `.eml` per person | Python | [`email-links-per-recipient-python`](email-links-per-recipient-python) |
+| Shorten every link in a message from the command line: pipe in an SMS, email or notification, get it back with tracked short links, punctuation kept | Rust | [`shorten-links-in-a-message-rust`](shorten-links-in-a-message-rust) |
+
+The three message examples call `POST /v1/links/shorten-text`. The guide: [Replace every link in a message with a tracked short link](https://linkbreakers.com/help/article/replace-every-link-in-a-message-with-a-tracked-short-link?utm_source=github&utm_content=examples-index). For coding agents, the skill [`shorten-links-in-messages`](https://github.com/linkbreakers-com/agent-skills/tree/main/skills/shorten-links-in-messages) in `linkbreakers-com/agent-skills`.
 
 ## Run one
 

@@ -1,0 +1,12 @@
+[package]
+name = "shorten-links-in-a-message"
+version = "0.1.0"
+edition = "2021"
+publish = false
+license = "MIT"
+
+[dependencies]
+# Pinned, so a later rename in the API cannot break a fresh build silently.
+linkbreakers = "=1.206.0"
+anyhow = "1"
+tokio = { version = "1", features = ["macros", "rt-multi-thread"] }

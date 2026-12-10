@@ -1,0 +1,2 @@
+linkbreakers==1.206.0
+python-dotenv>=1.0

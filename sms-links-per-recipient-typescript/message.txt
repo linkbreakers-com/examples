@@ -1,0 +1,1 @@
+Hi {first_name}, your table is booked for Friday: https://example.com/booking. Menu: https://example.com/menu.

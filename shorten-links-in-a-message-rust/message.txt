@@ -1,0 +1,1 @@
+Hi Jane, your order has shipped. Track it at https://example.com/track/8812, and see the care guide (https://example.com/care).
